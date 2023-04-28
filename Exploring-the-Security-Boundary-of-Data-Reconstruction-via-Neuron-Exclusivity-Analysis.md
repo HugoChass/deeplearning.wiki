@@ -1,3 +1,5 @@
+Hugo Chassagnette 4770897
+
 # Introduction
 Supervised learning combined with neural networks is a powerful classification tool. However, training such models in a distributed fasion leaves them prone to data reconstruction attacks. With the increasing use of this type of algorithm in our time this raises an important concern about privacy insecurity. In order to try and prevent the breaching of privacy by malicious attackers, it is important to obtain a better understanding of the vulnerabilities of neural networks. For this reason it will be attempted to reconstruct the results from a paper proposing a novel algorithm for data reconstruction.
 
