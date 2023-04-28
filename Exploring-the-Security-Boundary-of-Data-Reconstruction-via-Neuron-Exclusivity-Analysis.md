@@ -15,6 +15,10 @@ The method that is presented in this paper relies on the neural networks having 
 The algorithm consists of three parts Algorithm 1, Algorithm 2, and Algorithm 3, and is explained in the paper through text and pseudo-code. In this section, we would like to present briefly how the algorithms work and discuss the assumptions we made to implement the algorithm. Additionally, we like to point out certain parts of the algorithm that were not clarified enough in the text in our opinion. 
 
 ### Algorithm 1
+The first algorithm is used to create the loss vectors as well as create a list of the neurons that are ExANs in the last ReLU activated layer. For this the only input necessary is the average gradient of the weights for the last layer. Firstly using the gradients it is required to generate the list of ExANs, this is done by comparing the gradients between samples and checking whether repetitive values appear. This process of comparison can be better understood by looking at figure 3:
+![repetitive](https://user-images.githubusercontent.com/62014029/235198008-ca56b261-b390-4ff1-90c3-aab9ef8669e6.PNG)
+
+
 In line 4 of Algorithm 1, the pseudo-code instructs to find all disjoint index groups only based on r2. However, no explanation is provided on why only r2 is considered, and not the remaining ratios up to K. Moreover, M is referred to as the batch size in the pseudo code and in equation 1. According to our preliminary results and intuition, the M referred to in line 4 is not the same M used in equation 1. M in line 4 could be referring to the number of EXANs found, which is not likely to be equal to the batch size. 
 
 ### Algorithm 2
