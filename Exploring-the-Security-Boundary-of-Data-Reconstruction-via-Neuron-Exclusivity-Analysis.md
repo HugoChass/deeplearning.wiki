@@ -27,10 +27,16 @@ In line 4 of Algorithm 1, the pseudo-code instructs to find all disjoint index g
 
 ### Algorithm 2
 
+The second algorithm simply reconstruct the exact label based on the loss vector that is found using Algorithm 1. This simply checks if the vector possesses a negative value and returns its coordinate if not it will simply return 1.
+
 #### Assumptions/Difficulties
 Line 12 of Algorithm 1 instructs to input the gradients of the EXAN neurons in the last layer into algorithm Algorithm 2. Technically, this input is the same as the output of B1, and is therefore not possible to use in algorithm B2. We interpreted this input as the just calculated ratios between gradients in line 8.
 
 ### Algorithm 3
+Finally Algorithm 3 uses the index sets of the ExANs and the loss vector found with Algorithm 1 as well as the gradients for each layer in order to reconstruct the activation patterns of the neural network. This is an iterative process that start from the last ReLU activated layer, for which we know the ExANs, to find the ExANs and activation patterns of the previous layers. With this knowledge it is possible to infer the activation patterns of the previous layer, this is better illustrated in figure 2:
+
+![net](https://user-images.githubusercontent.com/62014029/235201725-369a2d9f-954e-405a-9414-665551626738.PNG)
+
 
 #### Assumptions/Difficulties
 Line 7 could be interpreted in multiple ways because it doesn’t specify what to do when the stated condition is met. In the text, it was mentioned the ReLU function is implemented as a diagonal matrix that is multiplied by the logits, which in turn, activates the logits. The authors mention that because it is assumed that the jth column of GH only relates to sample m, we can deduce the ones and zeros in the diagonal matrix. This is possible because a differentiated ReLU function w.r.t. logit, outputs zero when not activated, and one when it is activated. Although it is hinted in the text, a brief if statement in the pseudo-code would help the reader. Furthermore, it is not mentioned when a value qualifies as zero, which is important because the entries of the diagonal fully depend on it. This could be a problem for deep neural nets because of the increasingly smaller gradient values when propagating backwards. 
