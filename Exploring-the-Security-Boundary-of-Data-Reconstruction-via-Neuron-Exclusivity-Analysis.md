@@ -19,6 +19,8 @@ The first algorithm is used to create the loss vectors as well as create a list 
 ![repetitive](https://user-images.githubusercontent.com/62014029/235198008-ca56b261-b390-4ff1-90c3-aab9ef8669e6.PNG)
 
 
+Algorithm 2 is then used to infer the exact label from the loss vector, from this it is then possible to estimate an upper bound for the feasible range of the loss vector of the first label for each sample. This is then used to calculate each loss vector for all samples and all labels.
+
 In line 4 of Algorithm 1, the pseudo-code instructs to find all disjoint index groups only based on r2. However, no explanation is provided on why only r2 is considered, and not the remaining ratios up to K. Moreover, M is referred to as the batch size in the pseudo code and in equation 1. According to our preliminary results and intuition, the M referred to in line 4 is not the same M used in equation 1. M in line 4 could be referring to the number of EXANs found, which is not likely to be equal to the batch size. 
 
 ### Algorithm 2
