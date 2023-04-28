@@ -23,7 +23,7 @@ The first algorithm is used to create the loss vectors as well as create a list 
 Algorithm 2 is then used to infer the exact label from the loss vector, from this it is then possible to estimate an upper bound for the feasible range of the loss vector of the first label for each sample. This is then used to calculate each loss vector for all samples and all labels.
 
 #### Assumptions/Difficulties
-In line 4 of Algorithm 1, the pseudo-code instructs to find all disjoint index groups only based on r2. However, no explanation is provided on why only r2 is considered, and not the remaining ratios up to K. Moreover, M is referred to as the batch size in the pseudo code and in equation 1. According to our preliminary results and intuition, the M referred to in line 4 is not the same M as the one used in equation 1. M in line 4 seems to be referring to the inferred batch size determined in this line, which might not necessarily be equal to the actual batch size. 
+In line 4 of Algorithm 1, the pseudo-code instructs to find all disjoint index groups only based on r<sub>2</sub>. However, no explanation is provided on why only r2 is considered, and not the remaining ratios up to K. Moreover, M is referred to as the batch size in the pseudo code and in equation 1. According to our preliminary results and intuition, the M referred to in line 4 is not the same M as the one used in equation 1. M in line 4 seems to be referring to the inferred batch size determined in this line, which might not necessarily be equal to the actual batch size. 
 
 ### Algorithm 2
 
