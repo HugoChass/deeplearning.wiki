@@ -22,8 +22,6 @@ Line 7 could be interpreted in multiple ways because it doesn’t specify what t
 
 In line 12 of B3, IdH is mentioned, however, no further explanation is given on what exactly IdH is or represents. In line 10, Icur has been calculated, so it would be reasonable that these I’s relate. From the equation in line 12, we can conclude that the dimensions of IdH must be compatible with DmH for matrix multiplication, and satisfy the dimensions left and right of the equal sign. Therefore, IdH must be 512x512, which is also indicated by the dH as the depth of the Hth layer. The just calculated Icur in line 10 doesn’t necessarily have these specified dimensions, as a consequence, a translation between the two different I’s is needed. No explanation has been found in the text for this relation. We interpreted IdH as a diagonal matrix where the positions of EXANs correspond to ones, and the rest to zero. These positions can be inferred from Icur. In this interpretation, the equation could be solved for DmH by checking on what index the left-hand side equals the right-hand side, and on that corresponding index, a one is added in the DmH matrix (see grad_eq function in code). 
 
-## Results
-
 # Conclusion
 
 ## Difficulties
