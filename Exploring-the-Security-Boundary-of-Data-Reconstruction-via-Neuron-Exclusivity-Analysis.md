@@ -2,11 +2,10 @@
 Supervised learning combined with neural networks is a powerful classification tool. However, training such models in a distributed fasion leaves them prone to data reconstruction attacks. With the increasing use of this type of algorithm in our time this raises an important concern about privacy insecurity. In order to try and prevent the breaching of privacy by malicious attackers, it is important to obtain a better understanding of the vulnerabilities of neural networks. For this reason it will be attempted to reconstruct the results from a paper proposing a novel algorithm for data reconstruction.
 
 # Paper 
-In a recent paper authored by researchers from the School of Computer Science of Fudan University in China, a new data reconstruction attack has been proposed that has shown to have high reconstruction accuracy compared to other attacks when certain criteria are met (Fig 6.). In this blog, we will try to reproduce some results using the proposed reconstruction technique. More specifically, we will try to reconstruct RetinaMNIST samples by only using the averaged gradient resultants from training a three-layered neural network.  
+In a recent paper authored by researchers from the School of Computer Science of Fudan University in China, a new data reconstruction attack has been proposed that has shown to have high reconstruction accuracy compared to other attacks when certain criteria are met (Fig 6.). In this blog, we will try to reproduce some results using the proposed reconstruction technique. The method that is presented in this paper relies on the neural networks having specific vulnerabilities which can be exploited by attackers. More specifically the method requires the presence of Exclusively Activated Neurons (ExANs) which are neurons in the neural network that are only activated for a single training sample in a batch.
+
 ![retinamnist](https://user-images.githubusercontent.com/62014029/235187841-a2e6d3c6-c92c-415b-9174-4ad84c27cd9f.PNG)
 
-
-The method that is presented in this paper relies on the neural networks having specific vulnerabilities which can be exploited by attackers. More Specifically the method requires the presence of Exclusively Activated Neurons (ExANs) which are neurons in the neural network that are only activated for a single training sample.
 # Code
 
 ## Set up
