@@ -2,7 +2,7 @@
 Supervised learning combined with neural networks is a powerful classification tool. However, such models are prone to data reconstruction attacks. With the increasing use of this type of algorithm in our time this raises an important concern about privacy insecurity. In order to try and prevent the breaching of privacy by malicious attackers, it is important to obtain a better understanding of the vulnerabilities of neural networks.
 
 # Paper 
-In a recent paper authored researchers from the School of Computer Science Fudan University in China, a new data reconstruction attack has been proposed that has shown to have high reconstruction accuracy compared to other attacks when certain criteria are met (Fig 3.). In this blog, we will try to reproduce some results using the new data reconstruction technique. More specifically, we will try to reconstruct RetinaMNIST samples by only using the averaged gradient resultants from training a three-layered neural network.  
+In a recent paper authored researchers from the School of Computer Science Fudan University in China, a new data reconstruction attack has been proposed that has shown to have high reconstruction accuracy compared to other attacks when certain criteria are met (Fig 6.). In this blog, we will try to reproduce some results using the new data reconstruction technique. More specifically, we will try to reconstruct RetinaMNIST samples by only using the averaged gradient resultants from training a three-layered neural network.  
 ![retinamnist](https://user-images.githubusercontent.com/62014029/235187841-a2e6d3c6-c92c-415b-9174-4ad84c27cd9f.PNG)
 
 
@@ -21,12 +21,17 @@ The first algorithm is used to create the loss vectors as well as create a list 
 
 Algorithm 2 is then used to infer the exact label from the loss vector, from this it is then possible to estimate an upper bound for the feasible range of the loss vector of the first label for each sample. This is then used to calculate each loss vector for all samples and all labels.
 
+#### Assumptions/Difficulties
 In line 4 of Algorithm 1, the pseudo-code instructs to find all disjoint index groups only based on r2. However, no explanation is provided on why only r2 is considered, and not the remaining ratios up to K. Moreover, M is referred to as the batch size in the pseudo code and in equation 1. According to our preliminary results and intuition, the M referred to in line 4 is not the same M used in equation 1. M in line 4 could be referring to the number of EXANs found, which is not likely to be equal to the batch size. 
 
 ### Algorithm 2
+
+#### Assumptions/Difficulties
 Line 12 of Algorithm 1 instructs to input the gradients of the EXAN neurons in the last layer into algorithm Algorithm 2. Technically, this input is the same as the output of B1, and is therefore not possible to use in algorithm B2. We interpreted this input as the just calculated ratios between gradients in line 8.
 
 ### Algorithm 3
+
+#### Assumptions/Difficulties
 Line 7 could be interpreted in multiple ways because it doesn’t specify what to do when the stated condition is met. In the text, it was mentioned the ReLU function is implemented as a diagonal matrix that is multiplied by the logits, which in turn, activates the logits. The authors mention that because it is assumed that the jth column of GH only relates to sample m, we can deduce the ones and zeros in the diagonal matrix. This is possible because a differentiated ReLU function w.r.t. logit, outputs zero when not activated, and one when it is activated. Although it is hinted in the text, a brief if statement in the pseudo-code would help the reader. Furthermore, it is not mentioned when a value qualifies as zero, which is important because the entries of the diagonal fully depend on it. This could be a problem for deep neural nets because of the increasingly smaller gradient values when propagating backwards. 
 
 In line 12 of Algorithm 3, IdH is mentioned, however, no further explanation is given on what exactly IdH is or represents. In line 10, Icur has been calculated, so it would be reasonable that these I’s relate. From the equation in line 12, we can conclude that the dimensions of IdH must be compatible with DmH for matrix multiplication, and satisfy the dimensions left and right of the equal sign. Therefore, IdH must be 512x512, which is also indicated by the dH as the depth of the Hth layer. The just calculated Icur in line 10 doesn’t necessarily have these specified dimensions, as a consequence, a translation between the two different I’s is needed. No explanation has been found in the text for this relation. We interpreted IdH as a diagonal matrix where the positions of EXANs correspond to ones, and the rest to zero. These positions can be inferred from Icur. In this interpretation, the equation could be solved for DmH by checking on what index the left-hand side equals the right-hand side, and on that corresponding index, a one is added in the DmH matrix (see grad_eq function in code). 
