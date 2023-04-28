@@ -15,7 +15,7 @@ Before implementing the new data reconstruction technique, we needed to load in 
 The algorithm consists of three parts Algorithm 1, Algorithm 2, and Algorithm 3, and is explained in the paper through text and pseudo-code. In this section, we would like to present briefly how the algorithms work and discuss the assumptions we made while implementing the algorithms. Additionally, we like to point out certain parts of the algorithm that were not clarified enough in the text in our opinion. 
 
 ### Algorithm 1
-The first algorithm is used to create the loss vectors as well as create a list of the neurons that are ExANs in the last ReLU activated layer. The only input necessary is the average gradient of the weights of the last layer. Essentially, by using the gradients a list of ExANs is generated. This is done by comparing values of gradient ratios and checking whether repititions appear. This process of comparison can be better understood by looking at figure 3:
+The first algorithm is used to create the loss vectors as well as create a list of the neurons that are ExANs in the last ReLU activated layer. The only input necessary is the average gradient of the weights of the last layer. Essentially, by using the gradients a list of ExANs is generated. This is done by comparing values of gradient ratios and checking whether repetitions appear. This process of comparison can be better understood by looking at figure 3:
 
 ![repetitive](https://user-images.githubusercontent.com/62014029/235198008-ca56b261-b390-4ff1-90c3-aab9ef8669e6.PNG)
 
