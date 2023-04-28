@@ -10,6 +10,7 @@ The method that is presented in this paper relies on the neural networks having 
 # Code
 
 ## Set up
+Before implementing the new data reconstruction technique, we needed to load in the samples and labels of the RetinaMNIST dataset and build an actual model to train. Importing the RetinaMNIST dataset was straightforward because of the “getting_started.ipynb” file that walks you through all the steps (https://github.com/MedMNIST/MedMNIST/blob/main/examples/getting_started.ipynb). Most of the code is straight from that file apart from a few parameter tweaks. After setting up the dataset, we initiliazed a model with PyTorch that has the same architecture as the one in the paper. It consists of three layers with respective depths of 3x28x28, 512, and 5 with a ReLU layer on top of the hidden layer. Just as in the results of Fig. 1, a batch size of 8 was used in both training and testing. Since we didn’t need an accurate model to reproduce the results, the number of epochs was set to 1. 
 
 ## Interpretation of the Algorithm
 The algorithm consists of three parts Algorithm 1, Algorithm 2, and Algorithm 3, and is explained in the paper through text and pseudo-code. In this section, we would like to present briefly how the algorithms work and discuss the assumptions we made to implement the algorithm. Additionally, we like to point out certain parts of the algorithm that were not clarified enough in the text in our opinion. 
