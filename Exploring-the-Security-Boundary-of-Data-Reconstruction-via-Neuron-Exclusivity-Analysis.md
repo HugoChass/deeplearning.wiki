@@ -3,7 +3,7 @@ Supervised learning combined with neural networks is a powerful classification t
 
 # Paper 
 In a recent paper authored researchers from the School of Computer Science Fudan University in China, a new data reconstruction attack has been proposed that has shown to have high reconstruction accuracy compared to other attacks when certain criteria are met (Fig 1.). In this blog, we will try to reproduce some results using the new data reconstruction technique. More specifically, we will try to reconstruct RetinaMNIST samples by only using the averaged gradient resultants from training a three-layered neural network.  
-
+![retinamnist](https://user-images.githubusercontent.com/62014029/235187841-a2e6d3c6-c92c-415b-9174-4ad84c27cd9f.PNG)
 # Code
 
 ## Set up
